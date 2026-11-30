@@ -1,0 +1,12 @@
+{
+  "extends": "@torq/config/tsconfig.base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2023",
+    "noEmit": true,
+    "types": [],
+    "skipLibCheck": false
+  },
+  "include": ["src"]
+}

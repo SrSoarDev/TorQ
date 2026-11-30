@@ -1,0 +1,19 @@
+{
+  "name": "@torq/types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@torq/config": "workspace:*",
+    "typescript": "~6.0.3"
+  }
+}
