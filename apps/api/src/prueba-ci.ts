@@ -1,0 +1,1 @@
+const sinUso = 1;
