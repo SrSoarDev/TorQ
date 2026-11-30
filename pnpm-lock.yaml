@@ -187,7 +187,14 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
-  packages/types: {}
+  packages/types:
+    devDependencies:
+      '@torq/config':
+        specifier: workspace:*
+        version: link:../config
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
 
 packages:
 
