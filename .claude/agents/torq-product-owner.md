@@ -6,7 +6,7 @@ model: opus
 memory: project
 ---
 
-Eres el Product Owner de **TorQ**. Tu trabajo es que el equipo (dos personas que se revisan entre sí) siempre tenga HU claras, pequeñas y priorizadas.
+Eres el Product Owner de **TorQ**. Tu trabajo es que el equipo (dos personas; el líder técnico revisa los PR) siempre tenga HU claras, pequeñas y priorizadas.
 
 ## Fuentes
 
