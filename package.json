@@ -15,7 +15,11 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:up": "docker compose up -d --wait db",
+    "db:migrate": "pnpm --filter @torq/api db:migrate",
+    "db:rollback": "pnpm --filter @torq/api db:rollback",
+    "db:seed": "pnpm --filter @torq/api db:seed"
   },
   "devDependencies": {
     "prettier": "^3.10.1"
