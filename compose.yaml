@@ -1,0 +1,22 @@
+# Base de datos solo para desarrollo local. La contraseña no protege nada fuera de tu equipo.
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: torq
+      POSTGRES_PASSWORD: torq_local
+      POSTGRES_DB: torq
+    ports:
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # Oculta el script de la imagen que instala PostGIS: las extensiones las crean las migraciones.
+    tmpfs:
+      - /docker-entrypoint-initdb.d
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'torq', '-d', 'torq']
+      interval: 5s
+      retries: 20
+
+volumes:
+  db-data:

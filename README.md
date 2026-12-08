@@ -37,6 +37,20 @@ pnpm dev
 
 Para abrir la app en un teléfono usa `pnpm dev:mobile`, que muestra el código QR (en `pnpm dev`, al correr todo en paralelo, no se puede interactuar con Expo). Necesitas Expo Go compatible con el SDK del proyecto, o un emulador.
 
+## Base de datos local
+
+Necesitas Docker. PostgreSQL con PostGIS queda en `127.0.0.1:5432`.
+
+```bash
+cp .env.example .env
+pnpm db:up         # equivale a docker compose up
+pnpm db:migrate    # aplica las migraciones pendientes
+pnpm db:rollback   # revierte la última
+pnpm db:seed       # datos ficticios, solo en local
+```
+
+Las migraciones son SQL en `apps/api/migrations` (ver `docs/adr/0001`). Si el puerto 5432 está ocupado, define `DB_PORT` en `.env` y cambia el puerto de `DATABASE_URL`.
+
 ## Comprobaciones
 
 Antes de abrir un PR, desde la raíz:
