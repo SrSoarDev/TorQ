@@ -71,7 +71,7 @@ fix(asistencia): evitar sobreventa con confirmaciones simultáneas (HU-31)
 - La descripción usa la plantilla y empieza con `Closes #12`, para que la HU se cierre sola al fusionar.
 - Al enlazar el PR, la HU pasa sola a **En revisión**.
 - Revisa el **líder técnico** (`SrSoarDev`):
-  - Los PR de otras personas necesitan su aprobación antes de fusionar.
+  - Los PR de otras personas necesitan su aprobación antes de fusionar. Un push nuevo anula la aprobación.
   - Los PR propios del líder técnico pasan por autorrevisión y se fusionan sin aprobación, usando el bypass de administrador (GitHub no permite aprobar un PR propio).
 - La CI en verde es obligatoria para todos, también para el líder técnico.
 - Se fusiona con **Squash and merge** y se borra la rama.

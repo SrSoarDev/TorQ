@@ -39,11 +39,11 @@ Commits pequeños y con sentido. Nunca hagas commit de `.env`, credenciales ni a
 - Título: `HU-<n>: <título de la HU>`.
 - Descripción con la plantilla `.github/pull_request_template.md`, empezando por `Closes #<n>`.
 - Revisa antes: CI local en verde, criterios de aceptación cubiertos, tamaño ≤ ~400 líneas.
-- Asigna como revisor al compañero (nadie aprueba su propio PR).
+- El revisor es el líder técnico (`SrSoarDev`). Si el PR es suyo, no se asigna revisor: hace autorrevisión.
 
 ```
 git push -u origin <rama>
-gh pr create --base main --title "HU-<n>: <título>" --body-file <archivo> --reviewer <compañero>
+gh pr create --base main --title "HU-<n>: <título>" --body-file <archivo> --reviewer SrSoarDev   # omitir --reviewer si el autor es SrSoarDev
 ```
 
 Si `gh` no está instalado, deja el título y el cuerpo listos y da el enlace `https://github.com/SrSoarDev/TorQ/compare/main...<rama>?expand=1`.

@@ -14,7 +14,7 @@ Estos agentes se cargan solos al abrir Claude Code en la raíz del repo. Puedes 
 | `torq-devops-gcp` | GitHub Actions, Cloud Run, Cloud SQL, costes | CI/CD e infraestructura |
 | `torq-qa` | Criterios de aceptación, Definición de Hecho, tests | Antes de abrir o aprobar un PR |
 | `torq-seguridad` | Permisos, QR, privacidad, secretos | Cambios sensibles, antes de fusionar |
-| `torq-revisor-pr` | Apoyo en la revisión cruzada | Al revisar el PR del compañero |
+| `torq-revisor-pr` | Apoyo en la revisión del líder técnico | Al revisar un PR |
 | `torq-documentador` | Documentación en `docs/` | Al terminar un módulo o flujo |
 
 ## Flujo típico de una HU
@@ -25,6 +25,6 @@ Estos agentes se cargan solos al abrir Claude Code en la raíz del repo. Puedes 
 4. `torq-backend`, `torq-web`, `torq-movil` o `torq-datos` implementan.
 5. `torq-qa` (y `torq-seguridad` si toca permisos, QR o datos privados) antes de abrir el PR.
 6. `torq-flujo-hu` prepara el PR con `Closes #<n>`.
-7. El compañero revisa con ayuda de `torq-revisor-pr` y decide.
+7. El líder técnico (`SrSoarDev`) revisa con ayuda de `torq-revisor-pr` y decide.
 
 Todos leen `docs/arquitectura-tecnica.md`, `docs/documento-maestro.md` y `CONTRIBUTING.md` como fuente de verdad. Si cambias un agente, hazlo por PR como cualquier otro cambio.
