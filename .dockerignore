@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.next
+**/.expo
+**/.env*
+**/*.pem
+**/*.key
+.git
+.claude
+.github
+Context
+prototipo
+docs

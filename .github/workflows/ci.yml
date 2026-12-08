@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
 
-# La CI solo lee el código: no publica, no despliega y no usa secretos.
+# Por defecto solo se lee el código. Únicamente el despliegue (en main) accede a GCP, sin claves.
 permissions:
   contents: read
 
@@ -54,3 +54,67 @@ jobs:
           node-version-file: .nvmrc
       # Falla con vulnerabilidades altas o críticas; las menores solo se listan.
       - run: pnpm audit --audit-level=high
+
+  desplegar:
+    name: Desplegar ${{ matrix.app }} en dev
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [calidad, dependencias]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    # Un despliegue a la vez por aplicación, sin cancelar el que está en curso.
+    concurrency:
+      group: deploy-dev-${{ matrix.app }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: api
+            ruta: /health
+          - app: web
+            ruta: /
+    env:
+      PROYECTO: torq-517103
+      REGION: us-east1
+      SERVICIO: torq-${{ matrix.app }}
+      URL: https://torq-${{ matrix.app }}-709755549594.us-east1.run.app
+      IMAGEN: us-east1-docker.pkg.dev/torq-517103/torq/${{ matrix.app }}:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/709755549594/locations/global/workloadIdentityPools/github/providers/torq
+          service_account: torq-deploy@torq-517103.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Construir y publicar la imagen
+        run: |
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -f "apps/${{ matrix.app }}/Dockerfile" -t "$IMAGEN" .
+          docker push "$IMAGEN"
+      # Sin opciones de acceso público: un servicio nuevo de Cloud Run es privado.
+      - name: Desplegar
+        run: >-
+          gcloud run deploy "$SERVICIO" --image="$IMAGEN" --project="$PROYECTO" --region="$REGION"
+          --service-account="torq-run@$PROYECTO.iam.gserviceaccount.com"
+          --min-instances=0 --max-instances=2 --memory=512Mi --quiet
+      - name: Obtener token para el servicio privado
+        id: token
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/709755549594/locations/global/workloadIdentityPools/github/providers/torq
+          service_account: torq-deploy@torq-517103.iam.gserviceaccount.com
+          token_format: id_token
+          id_token_audience: ${{ env.URL }}
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Comprobar que responde
+        env:
+          TOKEN: ${{ steps.token.outputs.id_token }}
+        run: >-
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors
+          --header "Authorization: Bearer $TOKEN" --output /dev/null "$URL${{ matrix.ruta }}"
